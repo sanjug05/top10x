@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Top10X – Discover Premium Experiences</title>
+<meta name="description" content="India's premium curated discovery platform. Top 10 cafes, rooftops, hidden gems in every city."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{
+  --bg:     #05050E;
+  --bg2:    #090918;
+  --bg3:    #0F0F22;
+  --bg4:    #16162C;
+  --g:      rgba(255,255,255,0.04);
+  --gm:     rgba(255,255,255,0.07);
+  --gb:     rgba(255,255,255,0.08);
+  --gbh:    rgba(255,255,255,0.18);
+  --ac:     #FF6B35;
+  --acl:    #FF8C5A;
+  --acd:    #E55A25;
+  --acg:    rgba(255,107,53,0.35);
+  --acd2:   rgba(255,107,53,0.12);
+  --tl:     #00D4AA;
+  --tld:    rgba(0,212,170,0.12);
+  --pr:     #8B5CF6;
+  --prd:    rgba(139,92,246,0.12);
+  --t1:#F1F5F9; --t2:#CBD5E1; --t3:#94A3B8; --t4:#64748B;
+  --s1:0 4px 16px rgba(0,0,0,.28);
+  --s2:0 10px 40px rgba(0,0,0,.42);
+  --s3:0 24px 64px rgba(0,0,0,.55);
+  --s4:0 36px 80px rgba(0,0,0,.65);
+  --r1:10px; --r2:16px; --r3:24px; --r4:32px; --rf:9999px;
+  --e:0.3s cubic-bezier(0.4,0,0.2,1);
+  --b:0.4s cubic-bezier(0.34,1.56,0.64,1);
+  --sp:clamp(60px,8vw,110px);
+}
+[data-theme="light"]{
+  --bg:#F8F8FC; --bg2:#F2F2F8; --bg3:#EBEBF5; --bg4:#E4E4EE;
+  --g:rgba(255,255,255,.65); --gm:rgba(255,255,255,.82);
+  --gb:rgba(0,0,0,.08); --gbh:rgba(0,0,0,.16);
+  --t1:#111827; --t2:#374151; --t3:#6B7280; --t4:#9CA3AF;
+  --s1:0 4px 16px rgba(0,0,0,.06); --s2:0 10px 40px rgba(0,0,0,.09);
+  --s3:0 24px 64px rgba(0,0,0,.12);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);overflow-x:hidden;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ac);color:#fff}
+img{max-width:100%;height:auto;display:block}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit;border:none;outline:none;background:none}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--ac);border-radius:99px}
+
+.ctr{max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.stag{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ac);background:var(--acd2);padding:5px 13px;border-radius:var(--rf);margin-bottom:14px}
+.stit{font-family:'Syne',sans-serif;font-size:clamp(24px,4vw,46px);font-weight:800;line-height:1.1;margin-bottom:10px;letter-spacing:-1px}
+.ssub{font-size:clamp(14px,1.8vw,16px);color:var(--t3);max-width:520px;line-height:1.78}
+.bpri{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;background:var(--ac);color:#fff;font-size:14px;font-weight:600;border-radius:var(--rf);border:1px solid transparent;transition:all var(--b);white-space:nowrap;cursor:pointer}
+.bpri:hover{background:var(--acl);transform:translateY(-2px);box-shadow:0 8px 28px var(--acg)}
+.bsec{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;background:var(--g);color:var(--t1);font-size:14px;font-weight:600;border-radius:var(--rf);border:1px solid var(--gb);transition:all var(--e);backdrop-filter:blur(12px);cursor:pointer}
+.bsec:hover{background:var(--gm);border-color:var(--gbh);transform:translateY(-2px)}
+.ibt{width:40px;height:40px;border-radius:var(--rf);background:var(--g);border:1px solid var(--gb);color:var(--t2);display:flex;align-items:center;justify-content:center;font-size:15px;transition:all var(--e);backdrop-filter:blur(10px);cursor:pointer;flex-shrink:0}
+.ibt:hover{background:var(--gm);border-color:var(--gbh);color:var(--t1)}
+
+/* LOADER */
+#ld{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:26px;transition:opacity .7s ease,visibility .7s ease}
+#ld.out{opacity:0;visibility:hidden;pointer-events:none}
+.ld-logo{font-family:'Syne',sans-serif;font-size:52px;font-weight:800;animation:logoPop .8s cubic-bezier(.34,1.56,.64,1) both}
+.ld-logo span{color:var(--ac)}
+.ld-txt{font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--t4);animation:fadeUp .5s ease .3s both}
+.ld-track{width:200px;height:3px;background:var(--gb);border-radius:99px;overflow:hidden}
+.ld-bar{height:100%;background:linear-gradient(90deg,var(--ac),var(--tl));border-radius:99px;animation:ldBar 2.3s ease forwards}
+.ld-dots{display:flex;gap:6px;animation:fadeUp .4s ease .5s both}
+.ld-dot{width:7px;height:7px;border-radius:50%}
+.ld-dot:nth-child(1){background:var(--ac);animation:dotP 1.2s ease .0s infinite}
+.ld-dot:nth-child(2){background:var(--tl);animation:dotP 1.2s ease .2s infinite}
+.ld-dot:nth-child(3){background:var(--pr);animation:dotP 1.2s ease .4s infinite}
+@keyframes ldBar{from{width:0}to{width:100%}}
+@keyframes logoPop{from{opacity:0;transform:scale(.78) translateY(24px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dotP{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.35)}}
+
+/* NAVBAR */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 0;transition:padding var(--e),background var(--e),box-shadow var(--e)}
+#nav.sc{padding:11px 0;background:rgba(5,5,14,.8);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);box-shadow:0 1px 0 var(--gb),var(--s1)}
+[data-theme="light"] #nav.sc{background:rgba(248,248,252,.84)}
+.ni{display:flex;align-items:center;gap:36px}
+.nl0{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;letter-spacing:-.5px;flex-shrink:0}
+.nl0 span{color:var(--ac)}
+.nls{display:flex;align-items:center;gap:26px;flex:1}
+.nls a{font-size:14px;font-weight:500;color:var(--t3);transition:color var(--e);position:relative}
+.nls a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--ac);border-radius:99px;transition:width var(--e)}
+.nls a:hover{color:var(--t1)} .nls a:hover::after{width:100%}
+.na{display:flex;align-items:center;gap:9px;margin-left:auto}
+.ham{display:none}
+.drp{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity var(--e),visibility var(--e)}
+.drp.op{opacity:1;visibility:visible}
+.drpp{position:absolute;top:0;right:0;width:min(295px,88vw);height:100%;background:var(--bg3);padding:84px 30px 40px;transform:translateX(105%);transition:transform var(--e);display:flex;flex-direction:column;gap:4px;border-left:1px solid var(--gb)}
+.drp.op .drpp{transform:translateX(0)}
+.dl{display:block;font-size:17px;font-weight:500;color:var(--t2);padding:13px 0;border-bottom:1px solid var(--gb);transition:color var(--e)}
+.dl:hover{color:var(--ac)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:80px}
+.hbg{position:absolute;inset:0;background:radial-gradient(ellipse 90% 55% at 55% -12%,rgba(139,92,246,.22) 0%,transparent 60%),radial-gradient(ellipse 65% 45% at 92% 85%,rgba(255,107,53,.14) 0%,transparent 60%),radial-gradient(ellipse 55% 40% at 8% 76%,rgba(0,212,170,.10) 0%,transparent 60%)}
+.blob{position:absolute;border-radius:50%;filter:blur(72px);opacity:.21;animation:bF 9s ease-in-out infinite;pointer-events:none}
+.b1{width:540px;height:540px;background:radial-gradient(circle,#7C3AED,transparent);top:-130px;left:-130px;animation-delay:0s}
+.b2{width:410px;height:410px;background:radial-gradient(circle,#FF6B35,transparent);bottom:-70px;right:4%;animation-delay:-3s}
+.b3{width:310px;height:310px;background:radial-gradient(circle,#00D4AA,transparent);top:44%;left:56%;animation-delay:-6s}
+@keyframes bF{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(22px,-28px) scale(1.06)}66%{transform:translate(-16px,18px) scale(.94)}}
+.hgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.024) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.024) 1px,transparent 1px);background-size:64px 64px}
+.hc{position:relative;z-index:2;max-width:800px;padding:60px 0}
+.hbadge{display:inline-flex;align-items:center;gap:10px;background:var(--gm);border:1px solid var(--gb);backdrop-filter:blur(16px);padding:9px 20px;border-radius:var(--rf);font-size:13px;font-weight:500;color:var(--t2);margin-bottom:30px;animation:fadeUp .6s ease both}
+.pdot{width:8px;height:8px;border-radius:50%;background:var(--ac);flex-shrink:0;animation:pdGlow 2s ease infinite}
+@keyframes pdGlow{0%,100%{box-shadow:0 0 0 0 var(--acg)}50%{box-shadow:0 0 0 8px transparent}}
+.htit{font-family:'Syne',sans-serif;font-size:clamp(36px,7.2vw,92px);font-weight:800;line-height:1.05;letter-spacing:-3px;margin-bottom:18px;animation:fadeUp .6s ease .15s both}
+.hta{display:block;color:var(--ac)}
+.twt{background:linear-gradient(135deg,var(--ac),var(--tl));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cur{display:inline-block;width:4px;background:var(--ac);margin-left:3px;animation:blink .75s step-end infinite;height:.8em;transform:translateY(4px);border-radius:2px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hsub{font-size:clamp(15px,2vw,19px);color:var(--t3);margin-bottom:38px;max-width:550px;line-height:1.8;animation:fadeUp .6s ease .3s both}
+.hsrc{display:flex;align-items:center;background:var(--gm);border:1px solid var(--gb);backdrop-filter:blur(24px);border-radius:var(--rf);padding:8px 8px 8px 22px;gap:12px;max-width:600px;transition:border-color var(--e),box-shadow var(--e);animation:fadeUp .6s ease .45s both;margin-bottom:34px}
+.hsrc:focus-within{border-color:var(--ac);box-shadow:0 0 0 4px var(--acd2)}
+.hsrc i{color:var(--t4);font-size:15px;flex-shrink:0}
+.hsrc input{flex:1;background:none;border:none;outline:none;color:var(--t1);font-size:15px;font-family:'DM Sans',sans-serif}
+.hsrc input::placeholder{color:var(--t4)}
+.hsts{display:flex;align-items:center;flex-wrap:wrap;row-gap:8px;animation:fadeUp .6s ease .6s both}
+.hst{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--t3);padding:0 22px}
+.hst:first-child{padding-left:0}
+.hst+.hst{border-left:1px solid var(--gb)}
+.sind{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--t4);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;z-index:2;animation:fadeUp .6s ease 1s both}
+.smouse{width:26px;height:42px;border:1.5px solid var(--gb);border-radius:13px;display:flex;justify-content:center;padding-top:8px}
+.sball{width:3px;height:8px;border-radius:2px;background:var(--ac);animation:sball 2s ease infinite}
+@keyframes sball{0%{transform:translateY(0);opacity:1}75%{transform:translateY(14px);opacity:0}76%{transform:translateY(0);opacity:0}100%{opacity:1}}
+
+/* GRADIENT DIVIDER */
+.gline{height:1px;background:linear-gradient(90deg,transparent,var(--ac) 35%,var(--tl) 65%,transparent);border:none;background-size:200%;animation:gs 4s ease infinite}
+@keyframes gs{0%,100%{background-position:0}50%{background-position:100%}}
+
+/* CATEGORIES */
+.cats{padding:48px 0 0}
+.cscroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-ms-overflow-style:none}
+.cscroll::-webkit-scrollbar{display:none}
+.cpill{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:var(--rf);border:1px solid var(--gb);background:var(--g);color:var(--t2);font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all var(--e);flex-shrink:0;backdrop-filter:blur(10px)}
+.cpill:hover{border-color:var(--ac);color:var(--ac);background:var(--acd2);transform:translateY(-2px)}
+.cpill.on{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 4px 20px var(--acg);transform:translateY(-2px)}
+
+/* VENUES */
+.vsec{padding:var(--sp) 0}
+.vhd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:38px;flex-wrap:wrap;gap:14px}
+.ssort{padding:9px 18px;background:var(--g);border:1px solid var(--gb);border-radius:var(--rf);color:var(--t1);font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all var(--e);backdrop-filter:blur(10px);outline:none}
+.ssort:hover{border-color:var(--gbh)} .ssort option{background:var(--bg3)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:22px}
+
+/* Skeleton */
+.skel{background:var(--g);border:1px solid var(--gb);border-radius:var(--r3);overflow:hidden}
+.si{height:218px;background:var(--bg3);position:relative;overflow:hidden}
+.sb{padding:18px;display:flex;flex-direction:column;gap:10px}
+.sl{height:11px;background:var(--bg3);border-radius:6px;position:relative;overflow:hidden}
+.sl.w30{width:30%}.sl.w60{width:60%}.sl.w80{width:80%}.sl.w45{width:45%}
+.si::after,.sl::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.04),transparent);animation:shim 1.6s ease-in-out infinite}
+@keyframes shim{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+/* VENUE CARD */
+.vc{background:var(--g);border:1px solid var(--gb);border-radius:var(--r3);overflow:hidden;cursor:pointer;transition:all var(--e);position:relative;opacity:0;transform:translateY(28px);backdrop-filter:blur(10px)}
+.vc.in{opacity:1;transform:translateY(0)}
+.vc:hover{border-color:var(--gbh);transform:translateY(-9px);box-shadow:var(--s3),0 0 0 1px var(--gbh)}
+.vc:hover .vci img{transform:scale(1.1)}
+.vci{position:relative;height:220px;overflow:hidden}
+.vci img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.viov{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,14,.93) 0%,rgba(5,5,14,.3) 45%,transparent 100%)}
+.vbgs{position:absolute;top:12px;left:12px;display:flex;gap:5px;flex-wrap:wrap}
+.bdg{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:var(--rf);font-size:10px;font-weight:700;letter-spacing:.3px;backdrop-filter:blur(12px)}
+.bt{background:rgba(255,107,53,.92);color:#fff}
+.bh{background:rgba(0,212,170,.92);color:#000}
+.be{background:rgba(139,92,246,.92);color:#fff}
+.vbm{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:var(--rf);background:rgba(5,5,14,.6);backdrop-filter:blur(10px);border:1px solid var(--gb);color:var(--t3);display:flex;align-items:center;justify-content:center;font-size:13px;transition:all var(--e);z-index:2;cursor:pointer}
+.vbm:hover,.vbm.on{background:var(--ac);border-color:var(--ac);color:#fff;transform:scale(1.12)}
+.vrat{position:absolute;bottom:12px;right:12px;display:flex;align-items:center;gap:5px;background:rgba(5,5,14,.75);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);padding:5px 10px;border-radius:var(--rf);font-size:12px;font-weight:700;color:#FFC107}
+.vbd{padding:17px 19px 19px}
+.vmt{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.vcat{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--tl)}
+.vrvs{font-size:11px;color:var(--t4)}
+.vnm{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin-bottom:5px;transition:color var(--e)}
+.vc:hover .vnm{color:var(--ac)}
+.vdsc{font-size:13px;color:var(--t3);line-height:1.65;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vloc{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--t4);margin-bottom:13px}
+.vloc i{color:var(--ac);font-size:11px}
+.vacts{display:flex;gap:7px}
+.vab{flex:1;padding:9px 10px;border-radius:var(--r1);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px;transition:all var(--e);cursor:pointer;white-space:nowrap}
+.vm{background:var(--g);border:1px solid var(--gb);color:var(--t2)}
+.vm:hover{background:var(--gm);border-color:var(--tl);color:var(--tl)}
+.vp{background:var(--g);border:1px solid var(--gb);color:var(--t2)}
+.vp:hover{background:var(--gm);border-color:var(--ac);color:var(--ac)}
+.vs{width:34px;flex:none;padding:0;border-radius:var(--r1);background:var(--g);border:1px solid var(--gb);color:var(--t3);display:flex;align-items:center;justify-content:center}
+.vs:hover{background:var(--gm);border-color:var(--pr);color:var(--pr)}
+.empty{grid-column:1/-1;text-align:center;padding:80px 24px;display:none;flex-direction:column;align-items:center;gap:14px}
+.empty.vis{display:flex}
+
+/* TRENDING */
+.trsec{padding:var(--sp) 0;background:var(--bg3);position:relative;overflow:hidden}
+.trsec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 110%,rgba(255,107,53,.07) 0%,transparent 70%);pointer-events:none}
+.trhd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:34px;flex-wrap:wrap;gap:14px}
+.slnv{display:flex;gap:8px}
+.slb{width:40px;height:40px;border-radius:var(--rf);background:var(--g);border:1px solid var(--gb);color:var(--t2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all var(--e);font-size:14px}
+.slb:hover{background:var(--ac);border-color:var(--ac);color:#fff}
+.trs{display:flex;gap:18px;overflow-x:auto;padding:12px 4px 20px;scrollbar-width:none;-ms-overflow-style:none;scroll-snap-type:x mandatory}
+.trs::-webkit-scrollbar{display:none}
+.trc{min-width:252px;max-width:252px;background:var(--g);border:1px solid var(--gb);border-radius:var(--r3);overflow:hidden;cursor:pointer;scroll-snap-align:start;transition:all var(--e);flex-shrink:0}
+.trc:hover{transform:translateY(-6px);border-color:var(--ac);box-shadow:0 16px 48px var(--acg)}
+.tri{height:155px;overflow:hidden;position:relative}
+.tri img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.trc:hover .tri img{transform:scale(1.1)}
+.triov{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,14,.85),transparent 60%)}
+.trnum{position:absolute;bottom:8px;left:13px;font-family:'Syne',sans-serif;font-size:42px;font-weight:800;color:rgba(255,255,255,.17);line-height:1}
+.trb{padding:14px}
+.trtag{display:inline-flex;align-items:center;gap:4px;background:var(--acd2);color:var(--ac);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:var(--rf);margin-bottom:7px}
+.trnm{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:3px}
+.trct{font-size:11px;color:var(--t4);margin-bottom:7px}
+.trvis{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--t4)}
+.avs{display:flex}
+.av{width:19px;height:19px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--tl));border:2px solid var(--bg3);margin-left:-5px;font-size:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.av:first-child{margin-left:0}
+
+/* INFLUENCERS */
+.ifls{padding:var(--sp) 0}
+.iflg{display:grid;grid-template-columns:repeat(auto-fill,minmax(218px,1fr));gap:18px;margin-top:38px}
+.ifc{background:var(--g);border:1px solid var(--gb);border-radius:var(--r3);padding:26px 22px;text-align:center;transition:all var(--e);position:relative;overflow:hidden}
+.ifc::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:60%;height:1px;background:linear-gradient(90deg,transparent,var(--ac),transparent);opacity:0;transition:opacity var(--e)}
+.ifc:hover{border-color:var(--gbh);transform:translateY(-6px);box-shadow:var(--s2)}
+.ifc:hover::before{opacity:1}
+.iavw{position:relative;width:70px;margin:0 auto 12px}
+.iav{width:70px;height:70px;border-radius:50%;object-fit:cover;border:2.5px solid transparent;background:linear-gradient(var(--bg3),var(--bg3)) padding-box,linear-gradient(135deg,var(--ac),var(--tl)) border-box}
+.ichk{position:absolute;bottom:0;right:-2px;width:20px;height:20px;border-radius:50%;background:var(--tl);border:2px solid var(--bg3);display:flex;align-items:center;justify-content:center;font-size:9px;color:#000;font-weight:700}
+.inm{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:2px}
+.ihn{font-size:11px;color:var(--tl);margin-bottom:13px}
+.iqu{font-size:12px;color:var(--t3);font-style:italic;line-height:1.75;margin-bottom:11px;border-left:2px solid var(--ac);padding-left:10px;text-align:left}
+.ifv{font-size:11px;color:var(--t4);margin-bottom:13px}
+.ifv span{color:var(--ac);font-weight:600}
+.isoc{display:flex;align-items:center;justify-content:center;gap:8px}
+.sb2{width:30px;height:30px;border-radius:var(--rf);background:var(--g);border:1px solid var(--gb);color:var(--t3);display:flex;align-items:center;justify-content:center;font-size:12px;transition:all var(--e)}
+.sb2:hover{background:var(--acd2);border-color:var(--ac);color:var(--ac)}
+
+/* RECENTLY VIEWED */
+.rvsec{padding:0 0 var(--sp)}
+.rvrow{display:flex;gap:13px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-ms-overflow-style:none}
+.rvrow::-webkit-scrollbar{display:none}
+.rvc{min-width:172px;background:var(--g);border:1px solid var(--gb);border-radius:var(--r2);overflow:hidden;cursor:pointer;transition:all var(--e);flex-shrink:0}
+.rvc:hover{transform:translateY(-4px);border-color:var(--ac)}
+.rvci{height:104px;overflow:hidden}
+.rvci img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.rvc:hover .rvci img{transform:scale(1.1)}
+.rvbd{padding:10px 12px}
+.rvnm{font-size:13px;font-weight:600;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rvct{font-size:11px;color:var(--t4)}
+
+/* CITIES */
+.ctsec{padding:var(--sp) 0;background:var(--bg3)}
+.ctg{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:13px;margin-top:38px}
+.ctc{border-radius:var(--r3);overflow:hidden;cursor:pointer;position:relative;height:192px;transition:all var(--e);border:2px solid transparent}
+.ctc.on{border-color:var(--ac);box-shadow:0 0 0 4px var(--acd2)}
+.ctc:hover{transform:translateY(-6px);box-shadow:var(--s2)}
+.ctc img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.ctc:hover img{transform:scale(1.09)}
+.ctov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.76),transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:15px}
+.ctnm{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:#fff;margin-bottom:3px}
+.ctcnt{font-size:11px;color:rgba(255,255,255,.6)}
+
+/* ABOUT */
+.absec{padding:var(--sp) 0;position:relative;overflow:hidden}
+.absec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 65% 65% at 50% 50%,rgba(139,92,246,.07) 0%,transparent 70%);pointer-events:none}
+.abg{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.abpts{display:flex;flex-direction:column;gap:17px;margin-top:8px}
+.abp{display:flex;align-items:flex-start;gap:13px}
+.apico{width:42px;height:42px;border-radius:var(--r1);background:var(--acd2);color:var(--ac);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;transition:all var(--e)}
+.abp:hover .apico{background:var(--ac);color:#fff;transform:scale(1.1)}
+.apt{font-weight:600;font-size:14px;margin-bottom:3px}
+.aps{font-size:13px;color:var(--t3);line-height:1.6}
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.stc{background:var(--g);border:1px solid var(--gb);border-radius:var(--r3);padding:26px 22px;transition:all var(--e);position:relative;overflow:hidden}
+.stc:hover{border-color:var(--gbh);transform:translateY(-4px);box-shadow:var(--s2)}
+.stc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--ac),var(--tl));opacity:0;transition:opacity var(--e)}
+.stc:hover::after{opacity:1}
+.stcico{font-size:26px;margin-bottom:12px}
+.stv{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;line-height:1;margin-bottom:5px;background:linear-gradient(135deg,var(--t1),var(--t2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stl{font-size:12px;color:var(--t4);letter-spacing:.5px}
+
+/* NEWSLETTER */
+.nlsec{padding:var(--sp) 0;background:var(--bg3)}
+.nlc{background:var(--g);border:1px solid var(--gb);border-radius:var(--r4);padding:clamp(32px,5vw,64px);text-align:center;position:relative;overflow:hidden;backdrop-filter:blur(20px)}
+.nlc::before{content:'';position:absolute;top:-60%;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(255,107,53,.09) 0%,transparent 70%);pointer-events:none}
+.nlc .ssub{margin:0 auto 34px;max-width:460px}
+.nff{display:flex;gap:9px;max-width:450px;margin:0 auto}
+.nfi{flex:1;background:var(--gm);border:1px solid var(--gb);border-radius:var(--rf);padding:13px 22px;color:var(--t1);font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color var(--e),box-shadow var(--e)}
+.nfi:focus{border-color:var(--ac);box-shadow:0 0 0 4px var(--acd2)}
+.nfi::placeholder{color:var(--t4)}
+
+/* FOOTER */
+footer{background:var(--bg);padding:58px 0 0;border-top:1px solid var(--gb)}
+.ftg{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:48px;padding-bottom:48px}
+.ftl{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;margin-bottom:13px}
+.ftl span{color:var(--ac)}
+.ftd{font-size:13px;color:var(--t3);line-height:1.85;margin-bottom:20px;max-width:255px}
+.ftsoc{display:flex;gap:8px}
+.ftcol h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:15px}
+.ftcol ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.ftcol ul li a{font-size:13px;color:var(--t3);transition:color var(--e)}
+.ftcol ul li a:hover{color:var(--ac)}
+.ftci{display:flex;flex-direction:column;gap:9px}
+.ftcii{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--t3)}
+.ftcii i{color:var(--ac);width:13px;margin-top:2px;flex-shrink:0}
+.ftbt{border-top:1px solid var(--gb);padding:17px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ftcp{font-size:12px;color:var(--t4)}
+.btt{width:38px;height:38px;border-radius:var(--rf);background:var(--g);border:1px solid var(--gb);color:var(--t2);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:all var(--e)}
+.btt:hover{background:var(--ac);border-color:var(--ac);color:#fff;transform:translateY(-4px)}
+
+/* MODAL */
+.mov{position:fixed;inset:0;z-index:2000;background:rgba(5,5,14,.9);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease}
+.mov.op{opacity:1;visibility:visible}
+.mod{background:var(--bg3);border:1px solid var(--gb);border-radius:var(--r4);max-width:660px;width:100%;max-height:90vh;overflow-y:auto;transform:translateY(32px) scale(.95);transition:transform .4s cubic-bezier(.34,1.56,.64,1);scrollbar-width:thin;scrollbar-color:var(--ac) var(--bg3)}
+.mov.op .mod{transform:translateY(0) scale(1)}
+.mim{position:relative;height:290px;overflow:hidden;border-radius:var(--r4) var(--r4) 0 0}
+.mim img{width:100%;height:100%;object-fit:cover}
+.miov{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,15,34,1) 0%,rgba(15,15,34,.2) 50%,transparent 100%)}
+.mcl{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:var(--rf);background:rgba(5,5,14,.65);backdrop-filter:blur(10px);border:1px solid var(--gb);color:var(--t1);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:all var(--e);z-index:5}
+.mcl:hover{background:var(--ac);border-color:var(--ac)}
+.mrt{position:absolute;bottom:14px;left:18px;display:flex;align-items:center;gap:10px}
+.mrts{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;color:#fff;line-height:1}
+.mrtd{display:flex;flex-direction:column;gap:2px}
+.mstars{color:#FFC107;font-size:13px}
+.mrvc{font-size:11px;color:rgba(255,255,255,.65)}
+.mbd{padding:26px}
+.mcat{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--tl);margin-bottom:6px}
+.mnm{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;line-height:1.2;margin-bottom:7px}
+.mloc{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--t3);margin-bottom:17px}
+.mloc i{color:var(--ac)}
+.mdsc{font-size:14px;color:var(--t3);line-height:1.8;margin-bottom:22px}
+.mdg{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:20px}
+.mdt{background:var(--g);border:1px solid var(--gb);border-radius:var(--r2);padding:14px}
+.mdl{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--t4);margin-bottom:5px}
+.mdv{font-size:13px;font-weight:600;color:var(--t1)}
+.mtgs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+.mtg{padding:5px 12px;border-radius:var(--rf);background:var(--g);border:1px solid var(--gb);font-size:11px;font-weight:500;color:var(--t2)}
+.macts{display:flex;gap:9px;flex-wrap:wrap}
+.macts .bpri,.macts .bsec{flex:1;min-width:110px;justify-content:center;padding:12px 16px}
+
+/* TOAST */
+.twrap{position:fixed;bottom:78px;right:22px;z-index:3000;display:flex;flex-direction:column;gap:8px}
+.tst{background:var(--bg4);border:1px solid var(--gb);border-radius:var(--r2);padding:12px 17px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--t1);max-width:290px;box-shadow:var(--s2);animation:tIn .35s cubic-bezier(.34,1.56,.64,1) both;backdrop-filter:blur(20px);pointer-events:none}
+.tst.out{animation:tOut .3s ease forwards}
+@keyframes tIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes tOut{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(20px)}}
+.tico{font-size:17px;flex-shrink:0}
+
+/* BOTTOM NAV */
+.bnav{display:none;position:fixed;bottom:13px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(9,9,24,.88);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border:1px solid var(--gb);border-radius:var(--rf);padding:7px 15px;box-shadow:var(--s3)}
+[data-theme="light"] .bnav{background:rgba(248,248,252,.88)}
+.bni{display:flex;align-items:center;gap:2px}
+.bnb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 12px;border-radius:var(--rf);color:var(--t4);font-size:9px;font-weight:600;transition:all var(--e);letter-spacing:.5px;text-transform:uppercase;cursor:pointer;font-family:'DM Sans',sans-serif}
+.bnb i{font-size:17px}
+.bnb.on,.bnb:hover{color:var(--ac);background:var(--acd2)}
+
+/* FAB */
+.fab{position:fixed;bottom:72px;right:20px;z-index:900;width:50px;height:50px;border-radius:var(--rf);background:linear-gradient(135deg,var(--ac),var(--acd));color:#fff;display:none;align-items:center;justify-content:center;font-size:20px;cursor:pointer;transition:all var(--b);box-shadow:0 8px 24px var(--acg)}
+.fab:hover{transform:scale(1.12) rotate(18deg);box-shadow:0 12px 36px var(--acg)}
+
+/* SCROLL REVEAL */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.rv.vis{opacity:1;transform:translateY(0)}
+.rvs>*{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.rvs.vis>*:nth-child(1){opacity:1;transform:none;transition-delay:.0s}
+.rvs.vis>*:nth-child(2){opacity:1;transform:none;transition-delay:.1s}
+.rvs.vis>*:nth-child(3){opacity:1;transform:none;transition-delay:.2s}
+.rvs.vis>*:nth-child(4){opacity:1;transform:none;transition-delay:.3s}
+.rvs.vis>*:nth-child(5){opacity:1;transform:none;transition-delay:.4s}
+.rvs.vis>*:nth-child(6){opacity:1;transform:none;transition-delay:.5s}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .abg{grid-template-columns:1fr;gap:48px}
+  .ftg{grid-template-columns:1fr 1fr}
+  .nls{display:none}
+  .ham{display:flex}
+}
+@media(max-width:768px){
+  .vgrid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+  .ftg{grid-template-columns:1fr}
+  .mdg{grid-template-columns:1fr}
+  .ctg{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
+  .iflg{grid-template-columns:repeat(auto-fill,minmax(198px,1fr))}
+  .hsts{flex-direction:column;align-items:flex-start;gap:7px}
+  .hst+.hst{border-left:none;padding-left:0}
+  .bnav{display:block}
+  .twrap{bottom:86px;right:13px;left:13px}
+  .tst{max-width:100%}
+}
+@media(max-width:500px){
+  .vgrid{grid-template-columns:1fr}
+  .stg{grid-template-columns:1fr 1fr}
+  .nff{flex-direction:column}
+  .htit{letter-spacing:-1.5px}
+}
+</style>
+</head>
+<body>
+<!-- LOADER -->
+<div id="ld">
+  <div class="ld-logo">Top<span>10</span>X</div>
+  <div class="ld-txt">Curating the best experiences…</div>
+  <div class="ld-track"><div class="ld-bar"></div></div>
+  <div class="ld-dots"><div class="ld-dot"></div><div class="ld-dot"></div><div class="ld-dot"></div></div>
+</div>
+<div class="twrap" id="twrap"></div>
+<!-- NAVBAR -->
+<nav id="nav">
+  <div class="ctr">
+    <div class="ni">
+      <a href="#" class="nl0">Top<span>10</span>X</a>
+      <div class="nls">
+        <a href="#hero">Home</a>
+        <a href="#cats">Categories</a>
+        <a href="#trending">Trending</a>
+        <a href="#influencers">Influencers</a>
+        <a href="#cities">Cities</a>
+        <a href="#about">About</a>
+      </div>
+      <div class="na">
+        <button class="ibt" id="themeBtn" title="Toggle theme"><i class="fas fa-moon"></i></button>
+        <a href="#newsletter" class="bpri" style="font-size:13px;padding:9px 20px"><i class="fas fa-rocket"></i> Early Access</a>
+        <button class="ibt ham" id="hamBtn"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </div>
+</nav>
+<!-- DRAWER -->
+<div class="drp" id="drp">
+  <div class="drpp">
+    <a href="#hero" class="dl" onclick="closeDrp()">Home</a>
+    <a href="#cats" class="dl" onclick="closeDrp()">Categories</a>
+    <a href="#trending" class="dl" onclick="closeDrp()">Trending</a>
+    <a href="#influencers" class="dl" onclick="closeDrp()">Influencers</a>
+    <a href="#cities" class="dl" onclick="closeDrp()">Cities</a>
+    <a href="#about" class="dl" onclick="closeDrp()">About</a>
+    <div style="margin-top:22px"><a href="#newsletter" class="bpri" style="width:100%;justify-content:center" onclick="closeDrp()"><i class="fas fa-envelope"></i> Get Early Access</a></div>
+  </div>
+</div>
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hbg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="hgrid"></div></div>
+  <div class="ctr">
+    <div class="hc">
+      <div class="hbadge"><div class="pdot"></div> 🔥 Trending in Delhi, Mumbai &amp; Goa right now</div>
+      <h1 class="htit">
+        <span style="display:block">Discover the</span>
+        <span class="hta">Top 10 <span class="twt" id="tw"></span><span class="cur"></span></span>
+      </h1>
+      <p class="hsub">Your premium guide to the most unique, curated, and unforgettable experiences across India's greatest cities — verified weekly.</p>
+      <div class="hsrc">
+        <i class="fas fa-search"></i>
+        <input type="text" id="sinput" placeholder="Search cafes, rooftops, cities, hidden gems…" autocomplete="off"/>
+        <button class="bpri" id="sgo" style="padding:9px 20px"><i class="fas fa-arrow-right"></i></button>
+      </div>
+      <div class="hsts">
+        <div class="hst"><i class="fas fa-city" style="color:var(--ac)"></i> 6 Cities</div>
+        <div class="hst"><span class="pdot"></span>&nbsp;<span id="liveCount">2,341</span> Exploring Now</div>
+        <div class="hst"><i class="fas fa-star" style="color:#FFC107"></i> 10K+ Reviews</div>
+        <div class="hst"><i class="fas fa-trophy" style="color:var(--tl)"></i> 240+ Venues</div>
+      </div>
+    </div>
+  </div>
+  <div class="sind"><div class="smouse"><div class="sball"></div></div>Scroll</div>
+</section>
+<hr class="gline">
+<!-- CATEGORIES -->
+<section class="cats" id="cats">
+  <div class="ctr">
+    <div class="cscroll" id="catScroll">
+      <button class="cpill on" data-cat="all"><span>✨</span> All Experiences</button>
+      <button class="cpill" data-cat="coffee"><span>☕</span> Best Coffee</button>
+      <button class="cpill" data-cat="romantic"><span>💑</span> Most Romantic</button>
+      <button class="cpill" data-cat="hidden"><span>💎</span> Hidden Gems</button>
+      <button class="cpill" data-cat="rooftop"><span>🏙️</span> Best Rooftop</button>
+      <button class="cpill" data-cat="streetfood"><span>🍜</span> Street Food</button>
+      <button class="cpill" data-cat="finedining"><span>🍽️</span> Fine Dining</button>
+      <button class="cpill" data-cat="genz"><span>⚡</span> Gen Z Spots</button>
+      <button class="cpill" data-cat="nightlife"><span>🍹</span> Nightlife</button>
+      <button class="cpill" data-cat="family"><span>👨‍👩‍👧</span> Family Dining</button>
+      <button class="cpill" data-cat="instagram"><span>📸</span> Instagrammable</button>
+    </div>
+  </div>
+</section>
+<!-- VENUES -->
+<section class="vsec" id="venues">
+  <div class="ctr">
+    <div class="vhd rv">
+      <div>
+        <div class="stag"><i class="fas fa-trophy"></i> Featured Top 10</div>
+        <h2 class="stit">Handpicked Experiences</h2>
+        <p class="ssub">Every venue personally verified by our editorial team.</p>
+      </div>
+      <select class="ssort" id="sortSel">
+        <option value="default">Sort: Default</option>
+        <option value="rating">Highest Rated</option>
+        <option value="reviews">Most Reviewed</option>
+      </select>
+    </div>
+    <div class="vgrid" id="skelGrid">
+      <div class="skel"><div class="si"></div><div class="sb"><div class="sl w30"></div><div class="sl w80"></div><div class="sl w60"></div><div class="sl w80"></div></div></div>
+      <div class="skel"><div class="si"></div><div class="sb"><div class="sl w45"></div><div class="sl w80"></div><div class="sl w60"></div><div class="sl w80"></div></div></div>
+      <div class="skel"><div class="si"></div><div class="sb"><div class="sl w30"></div><div class="sl w60"></div><div class="sl w45"></div><div class="sl w80"></div></div></div>
+      <div class="skel"><div class="si"></div><div class="sb"><div class="sl w60"></div><div class="sl w80"></div><div class="sl w45"></div><div class="sl w60"></div></div></div>
+      <div class="skel"><div class="si"></div><div class="sb"><div class="sl w30"></div><div class="sl w80"></div><div class="sl w60"></div><div class="sl w45"></div></div></div>
+      <div class="skel"><div class="si"></div><div class="sb"><div class="sl w45"></div><div class="sl w60"></div><div class="sl w80"></div><div class="sl w30"></div></div></div>
+    </div>
+    <div class="vgrid" id="vgrid" style="display:none">
+      <div class="empty" id="emptyState">
+        <div style="font-size:58px;opacity:.25">🔍</div>
+        <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700">No experiences found</div>
+        <div style="color:var(--t3);font-size:14px">Try different search terms or filters</div>
+        <button class="bpri" style="margin-top:8px" onclick="resetAll()"><i class="fas fa-rotate-left"></i> Reset Filters</button>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="gline">
+<!-- TRENDING -->
+<section class="trsec" id="trending">
+  <div class="ctr">
+    <div class="trhd rv">
+      <div>
+        <div class="stag"><i class="fas fa-fire"></i> Hot Right Now</div>
+        <h2 class="stit">Trending This Week</h2>
+        <p class="ssub">What everyone's talking about — ranked by visits.</p>
+      </div>
+      <div class="slnv">
+        <button class="slb" id="slPrev"><i class="fas fa-chevron-left"></i></button>
+        <button class="slb" id="slNext"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="trs" id="trSlider"></div>
+  </div>
+</section>
+<hr class="gline">
+<!-- INFLUENCERS -->
+<section class="ifls" id="influencers">
+  <div class="ctr">
+    <div class="rv" style="text-align:center;margin-bottom:6px">
+      <div class="stag" style="margin:0 auto 13px"><i class="fas fa-crown"></i> Trusted Voices</div>
+      <h2 class="stit">Influencer Picks</h2>
+      <p class="ssub" style="margin:0 auto">India's top food &amp; travel creators share their favourite spots.</p>
+    </div>
+    <div class="iflg rvs" id="inflGrid"></div>
+  </div>
+</section>
+<hr class="gline">
+<!-- RECENTLY VIEWED -->
+<section class="rvsec" id="rvSec" style="display:none">
+  <div class="ctr">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:12px">
+      <div>
+        <div class="stag"><i class="fas fa-clock-rotate-left"></i> Your Trail</div>
+        <h2 class="stit" style="font-size:22px;margin:0">Recently Viewed</h2>
+      </div>
+      <button class="bsec" style="font-size:12px;padding:8px 16px" onclick="clearRecent()"><i class="fas fa-trash-can"></i> Clear</button>
+    </div>
+    <div class="rvrow" id="rvGrid"></div>
+  </div>
+</section>
+<!-- CITIES -->
+<section class="ctsec" id="cities">
+  <div class="ctr">
+    <div class="rv" style="text-align:center">
+      <div class="stag" style="margin:0 auto 13px"><i class="fas fa-map-location-dot"></i> Explore by City</div>
+      <h2 class="stit">Pick Your City</h2>
+      <p class="ssub" style="margin:0 auto 0">Every city has its own curated collection of extraordinary places.</p>
+    </div>
+    <div class="ctg rvs" id="ctGrid"></div>
+  </div>
+</section>
+<hr class="gline">
+<!-- ABOUT -->
+<section class="absec" id="about">
+  <div class="ctr">
+    <div class="abg">
+      <div class="rv">
+        <div class="stag"><i class="fas fa-sparkles"></i> Our Story</div>
+        <h2 class="stit">Why Top10X Is<br>Different</h2>
+        <p class="ssub" style="margin-bottom:26px">We don't list everything. We curate only the very best — places that make you say "wow," not "okay."</p>
+        <div class="abpts">
+          <div class="abp"><div class="apico"><i class="fas fa-magnifying-glass"></i></div><div><div class="apt">Personal Verification</div><div class="aps">Every place is visited and verified by our editorial team before listing.</div></div></div>
+          <div class="abp"><div class="apico"><i class="fas fa-star"></i></div><div><div class="apt">Strict Quality Bar</div><div class="aps">Only the top 10 in each category make the cut. No exceptions.</div></div></div>
+          <div class="abp"><div class="apico"><i class="fas fa-rotate"></i></div><div><div class="apt">Weekly Refresh</div><div class="aps">Lists are updated every week using real visitor data and community votes.</div></div></div>
+          <div class="abp"><div class="apico"><i class="fas fa-heart"></i></div><div><div class="apt">Community Powered</div><div class="aps">Thousands of locals and travellers help us discover hidden gems.</div></div></div>
+        </div>
+      </div>
+      <div class="stg rvs" id="statsGrid">
+        <div class="stc"><div class="stcico">🏙️</div><div class="stv" data-target="6">0</div><div class="stl">Cities Covered</div></div>
+        <div class="stc"><div class="stcico">📍</div><div class="stv" data-target="240">0</div><div class="stl">Venues Listed</div></div>
+        <div class="stc"><div class="stcico">⭐</div><div class="stv" data-target="10000">0</div><div class="stl">Verified Reviews</div></div>
+        <div class="stc"><div class="stcico">👥</div><div class="stv" data-target="50000">0</div><div class="stl">Monthly Explorers</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="gline">
+<!-- NEWSLETTER -->
+<section class="nlsec" id="newsletter">
+  <div class="ctr">
+    <div class="nlc rv">
+      <div class="stag" style="margin:0 auto 13px"><i class="fas fa-envelope-open-text"></i> Stay in the Loop</div>
+      <h2 class="stit">Never Miss a Hidden Gem</h2>
+      <p class="ssub">Get the freshest curated spots delivered to your inbox every Friday. No spam — only gold.</p>
+      <div class="nff">
+        <input type="email" class="nfi" id="nlEmail" placeholder="Enter your email…"/>
+        <button class="bpri" onclick="subscribe()"><i class="fas fa-paper-plane"></i> Subscribe</button>
+      </div>
+      <p style="font-size:12px;color:var(--t4);margin-top:13px">No spam. Unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
+<!-- FOOTER -->
+<footer>
+  <div class="ctr">
+    <div class="ftg">
+      <div>
+        <div class="ftl">Top<span>10</span>X</div>
+        <p class="ftd">India's most premium curated discovery platform. We find the best, so you don't have to.</p>
+        <div class="ftsoc">
+          <a href="#" class="sb2"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="sb2"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="sb2"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="sb2"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="ftcol"><h4>Explore</h4><ul><li><a href="#hero">Home</a></li><li><a href="#cats">Categories</a></li><li><a href="#trending">Trending</a></li><li><a href="#cities">Cities</a></li><li><a href="#about">About</a></li></ul></div>
+      <div class="ftcol"><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Press Kit</a></li><li><a href="#">Blog</a></li><li><a href="#">Advertise</a></li></ul></div>
+      <div class="ftcol"><h4>Get in Touch</h4>
+        <div class="ftci">
+          <div class="ftcii"><i class="fas fa-envelope"></i><span>hello@top10x.in</span></div>
+          <div class="ftcii"><i class="fas fa-phone"></i><span>+91 98765 00000</span></div>
+          <div class="ftcii"><i class="fas fa-location-dot"></i><span>Connaught Place, New Delhi 110001</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ftbt">
+      <span class="ftcp">© 2024 Top10X. All rights reserved. Made with ♥ in India.</span>
+      <button class="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+    </div>
+  </div>
+</footer>
+<!-- MODAL -->
+<div class="mov" id="mov" onclick="handleMov(event)">
+  <div class="mod" id="mod"></div>
+</div>
+<!-- BOTTOM NAV -->
+<div class="bnav">
+  <div class="bni">
+    <button class="bnb on" onclick="gotoSec('hero',this)"><i class="fas fa-house"></i>Home</button>
+    <button class="bnb" onclick="gotoSec('cats',this)"><i class="fas fa-grid-2"></i>Browse</button>
+    <button class="bnb" onclick="gotoSec('trending',this)"><i class="fas fa-fire"></i>Hot</button>
+    <button class="bnb" onclick="gotoSec('cities',this)"><i class="fas fa-map"></i>Cities</button>
+    <button class="bnb" onclick="showSaved()"><i class="fas fa-bookmark"></i>Saved</button>
+  </div>
+</div>
+<!-- FAB -->
+<button class="fab" id="fab" onclick="gotoSec('cats',null)" title="Browse"><i class="fas fa-compass"></i></button>
+
+
+<script>
+/* =====================================================================
+   DATA
+===================================================================== */
+const venues = [
+  { id:1, name:"Café Dori", city:"Delhi", cat:"coffee", catLabel:"Best Coffee", rating:4.7, reviews:2341,
+    desc:"A cozy pocket café in Shahpur Jat known for specialty pour-overs, warm Edison lighting and exposed brick walls. The kind of place where hours disappear.",
+    img:"https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80",
+    loc:"Shahpur Jat, New Delhi", phone:"+91 98765 43210",
+    tags:["Hidden Gem","Instagrammable"], badge:"h", badgeLbl:"Hidden Gem",
+    hours:"8:00 AM – 10:00 PM", maps:"https://maps.google.com/?q=Shahpur+Jat+Delhi" },
+
+  { id:2, name:"Olive Bar & Kitchen", city:"Delhi", cat:"finedining", catLabel:"Fine Dining", rating:4.8, reviews:5432,
+    desc:"Mediterranean elegance under open skies on the Mehrauli ridge. White umbrellas, fairy lights, and a menu that reads like poetry — Delhi's most romantic fine dining.",
+    img:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80",
+    loc:"Mehrauli, New Delhi", phone:"+91 98765 11111",
+    tags:["Editor's Pick","Trending"], badge:"e", badgeLbl:"Editor's Pick",
+    hours:"12:00 PM – 11:30 PM", maps:"https://maps.google.com/?q=Olive+Bar+Kitchen+Delhi" },
+
+  { id:3, name:"Social Hauz Khas", city:"Delhi", cat:"genz", catLabel:"Gen Z Spots", rating:4.5, reviews:8921,
+    desc:"Part co-working space, part bar, fully iconic. The Hauz Khas Village outpost with terrace views of the ancient lake is the heartbeat of Delhi's young creative scene.",
+    img:"https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&w=800&q=80",
+    loc:"Hauz Khas Village, New Delhi", phone:"+91 11 3310 0555",
+    tags:["Trending","Instagrammable"], badge:"t", badgeLbl:"Trending",
+    hours:"11:00 AM – 1:00 AM", maps:"https://maps.google.com/?q=Social+Hauz+Khas" },
+
+  { id:4, name:"Lord of the Drinks", city:"Mumbai", cat:"nightlife", catLabel:"Nightlife", rating:4.6, reviews:6723,
+    desc:"Mumbai's crown jewel of nightlife. Theatrical cocktails, live music, and a crowd that knows how to celebrate. An experience you'll retell for years.",
+    img:"https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80",
+    loc:"Lower Parel, Mumbai", phone:"+91 22 4888 9999",
+    tags:["Trending","Editor's Pick"], badge:"t", badgeLbl:"Trending",
+    hours:"6:00 PM – 1:30 AM", maps:"https://maps.google.com/?q=Lord+of+the+Drinks+Mumbai" },
+
+  { id:5, name:"The Rooftop Sessions", city:"Goa", cat:"rooftop", catLabel:"Best Rooftop", rating:4.9, reviews:3210,
+    desc:"Perched above the canopy in Anjuna, this rooftop bar blends sunset views with breezy bohemian energy. Cold sangrias, warm evenings, and a DJ who understands the sea.",
+    img:"https://images.unsplash.com/photo-1533777324565-a040eb52facd?auto=format&fit=crop&w=800&q=80",
+    loc:"Anjuna, North Goa", phone:"+91 98765 55555",
+    tags:["Hidden Gem","Editor's Pick"], badge:"e", badgeLbl:"Editor's Pick",
+    hours:"4:00 PM – 12:00 AM", maps:"https://maps.google.com/?q=Anjuna+Goa+Rooftop" },
+
+  { id:6, name:"Toit Brewpub", city:"Bangalore", cat:"nightlife", catLabel:"Nightlife", rating:4.7, reviews:9845,
+    desc:"Bangalore's legendary craft beer destination. Across two floors of colonial brick and wood, Toit pours some of India's finest microbrews alongside a killer kitchen.",
+    img:"https://images.unsplash.com/photo-1436076863939-06870fe779c2?auto=format&fit=crop&w=800&q=80",
+    loc:"Indiranagar, Bangalore", phone:"+91 80 4112 0000",
+    tags:["Trending","Editor's Pick"], badge:"t", badgeLbl:"Trending",
+    hours:"12:00 PM – 11:30 PM", maps:"https://maps.google.com/?q=Toit+Brewpub+Bangalore" },
+
+  { id:7, name:"Roastery Coffee House", city:"Hyderabad", cat:"coffee", catLabel:"Best Coffee", rating:4.6, reviews:4120,
+    desc:"India's first immersive coffee experience. Watch your beans roasted live while sipping a single-origin cold brew in one of the most beautiful café spaces in the country.",
+    img:"https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=800&q=80",
+    loc:"Jubilee Hills, Hyderabad", phone:"+91 40 6669 9999",
+    tags:["Editor's Pick","Hidden Gem"], badge:"e", badgeLbl:"Editor's Pick",
+    hours:"9:00 AM – 11:00 PM", maps:"https://maps.google.com/?q=Roastery+Coffee+Hyderabad" },
+
+  { id:8, name:"Artjuna Garden Café", city:"Goa", cat:"romantic", catLabel:"Most Romantic", rating:4.5, reviews:2870,
+    desc:"Nestled in the jungle heart of Arambol, this bohemian garden paradise serves health bowls and craft cocktails under fairy-lit canopies. Utterly magical at dusk.",
+    img:"https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=800&q=80",
+    loc:"Arambol, North Goa", phone:"+91 98765 88888",
+    tags:["Hidden Gem","Instagrammable"], badge:"h", badgeLbl:"Hidden Gem",
+    hours:"9:00 AM – 11:00 PM", maps:"https://maps.google.com/?q=Artjuna+Arambol+Goa" },
+
+  { id:9, name:"SodaBottleOpenerWala", city:"Bangalore", cat:"streetfood", catLabel:"Street Food", rating:4.4, reviews:5634,
+    desc:"A love letter to Bombay's Irani café culture in Bangalore. From bun maska to berry pulao, this is nostalgia plated with extraordinary craft and warmth.",
+    img:"https://images.unsplash.com/photo-1567521464027-f127ff144326?auto=format&fit=crop&w=800&q=80",
+    loc:"Koramangala, Bangalore", phone:"+91 80 4152 3244",
+    tags:["Trending","Editor's Pick"], badge:"t", badgeLbl:"Trending",
+    hours:"11:00 AM – 11:00 PM", maps:"https://maps.google.com/?q=SodaBottleOpenerWala+Bangalore" },
+
+  { id:10, name:"Bukhara", city:"Delhi", cat:"finedining", catLabel:"Fine Dining", rating:4.9, reviews:12540,
+    desc:"A living legend. Five decades of masonry-oven perfection at ITC Maurya. Bill Clinton, Putin, and Obama have all dined here. Book weeks in advance.",
+    img:"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
+    loc:"ITC Maurya, Chanakyapuri, Delhi", phone:"+91 11 2611 2233",
+    tags:["Editor's Pick","Trending"], badge:"e", badgeLbl:"Editor's Pick",
+    hours:"12:30 PM – 2:45 PM · 7:00 PM – 11:45 PM", maps:"https://maps.google.com/?q=Bukhara+ITC+Maurya+Delhi" },
+
+  { id:11, name:"Sequel Bar & Kitchen", city:"Mumbai", cat:"nightlife", catLabel:"Nightlife", rating:4.5, reviews:4321,
+    desc:"Bandra West's sleekest cocktail lounge, where the golden-hour crowd gathers before the night begins. Inventive drinks and the best small plates in the suburb.",
+    img:"https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80",
+    loc:"Bandra West, Mumbai", phone:"+91 22 6600 9100",
+    tags:["Hidden Gem","Instagrammable"], badge:"h", badgeLbl:"Hidden Gem",
+    hours:"5:00 PM – 1:30 AM", maps:"https://maps.google.com/?q=Sequel+Bar+Kitchen+Bandra" },
+
+  { id:12, name:"Diggin Café", city:"Delhi", cat:"instagram", catLabel:"Instagrammable", rating:4.3, reviews:3786,
+    desc:"An open-air garden café in Santushti that feels like a secret Parisian courtyard. Dappled light, floral arrangements, and comfort food done to absolute perfection.",
+    img:"https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80",
+    loc:"Santushti Complex, New Delhi", phone:"+91 98765 12340",
+    tags:["Instagrammable","Hidden Gem"], badge:"h", badgeLbl:"Hidden Gem",
+    hours:"9:00 AM – 9:30 PM", maps:"https://maps.google.com/?q=Diggin+Cafe+Delhi" }
+];
+
+const influencers = [
+  { name:"Priya Malhotra", handle:"@priya.eats", followers:"1.2M",
+    avatar:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80",
+    fav:"Olive Bar & Kitchen",
+    quote:"The magic of Delhi's food scene is finding places where the ambience is as incredible as the food. Olive is that place.",
+    platforms:["instagram","youtube"] },
+  { name:"Arjun Kapoor", handle:"@arjun.explores", followers:"890K",
+    avatar:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
+    fav:"Toit Brewpub",
+    quote:"I've reviewed 500+ places. Toit remains the benchmark. Great beer, great food, and that unmistakable Bangalore energy.",
+    platforms:["instagram","twitter"] },
+  { name:"Sneha Iyer", handle:"@snehaeats", followers:"2.1M",
+    avatar:"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80",
+    fav:"Roastery Coffee House",
+    quote:"Coffee in India has never looked this beautiful or tasted this complex. Roastery changed how I understand a single cup.",
+    platforms:["instagram","youtube"] },
+  { name:"Rahul Mehta", handle:"@rahul.vibes", followers:"445K",
+    avatar:"https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&q=80",
+    fav:"Artjuna Garden Café",
+    quote:"Arambol's best kept secret. If you're in Goa and you miss Artjuna, you haven't really experienced Goa.",
+    platforms:["instagram","twitter"] },
+  { name:"Zara Khan", handle:"@zarakitchen", followers:"3.4M",
+    avatar:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80",
+    fav:"Bukhara",
+    quote:"Bukhara isn't just a restaurant — it's a piece of living history. Every bite of the dal makhani is a masterclass in patience and fire.",
+    platforms:["instagram","youtube"] }
+];
+
+const cities = [
+  { name:"Delhi",     count:4, filter:"Delhi",     img:"https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=400&q=80" },
+  { name:"Mumbai",    count:2, filter:"Mumbai",    img:"https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=400&q=80" },
+  { name:"Bangalore", count:2, filter:"Bangalore", img:"https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=400&q=80" },
+  { name:"Hyderabad", count:1, filter:"Hyderabad", img:"https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=400&q=80" },
+  { name:"Goa",       count:2, filter:"Goa",       img:"https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=400&q=80" },
+  { name:"Dehradun",  count:0, filter:"Dehradun",  img:"https://images.unsplash.com/photo-1573394213882-80e7e4c07c66?auto=format&fit=crop&w=400&q=80" }
+];
+
+/* =====================================================================
+   STATE
+===================================================================== */
+let curCat  = 'all';
+let curCity = 'all';
+let curSearch = '';
+let curSort = 'default';
+let bookmarks = JSON.parse(localStorage.getItem('t10x_bm') || '[]');
+let recentIds = JSON.parse(localStorage.getItem('t10x_rv') || '[]');
+let statsAnimated = false;
+let roObserver;
+
+/* =====================================================================
+   LOADER
+===================================================================== */
+window.addEventListener('load', () => {
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => {
+    document.getElementById('ld').classList.add('out');
+    document.body.style.overflow = '';
+    setTimeout(() => {
+      document.getElementById('skelGrid').style.display = 'none';
+      document.getElementById('vgrid').style.display = 'grid';
+      renderVenues();
+      initReveal();
+    }, 400);
+  }, 2400);
+});
+
+/* =====================================================================
+   TYPEWRITER
+===================================================================== */
+const TW_WORDS = ['Hidden Gems','Best Rooftops','Viral Cafés','Romantic Places','Late Night Food','Fine Dining','Gen Z Spots','Street Food'];
+let twIdx = 0, twCh = 0, twDel = false;
+const twEl = document.getElementById('tw');
+function typewrite() {
+  const w = TW_WORDS[twIdx];
+  if (!twDel) {
+    twEl.textContent = w.substring(0, twCh + 1);
+    twCh++;
+    if (twCh === w.length) { twDel = true; setTimeout(typewrite, 2000); return; }
+  } else {
+    twEl.textContent = w.substring(0, twCh - 1);
+    twCh--;
+    if (twCh === 0) { twDel = false; twIdx = (twIdx + 1) % TW_WORDS.length; }
+  }
+  setTimeout(typewrite, twDel ? 48 : 80);
+}
+setTimeout(typewrite, 2800);
+
+/* =====================================================================
+   LIVE COUNTER
+===================================================================== */
+let visitors = 2341;
+setInterval(() => {
+  visitors = Math.max(2100, visitors + (Math.random() > 0.4 ? 1 : -1) * Math.floor(Math.random() * 3 + 1));
+  const el = document.getElementById('liveCount');
+  if (el) el.textContent = visitors.toLocaleString();
+}, 2800);
+
+/* =====================================================================
+   NAVBAR
+===================================================================== */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('sc', window.scrollY > 60);
+  const fab = document.getElementById('fab');
+  fab.style.display = window.scrollY > 320 ? 'flex' : 'none';
+});
+
+/* DRAWER */
+document.getElementById('hamBtn').addEventListener('click', () => {
+  const d = document.getElementById('drp');
+  d.style.display = 'block';
+  requestAnimationFrame(() => d.classList.add('op'));
+});
+function closeDrp() {
+  const d = document.getElementById('drp');
+  d.classList.remove('op');
+  setTimeout(() => { d.style.display = 'none'; }, 300);
+}
+document.getElementById('drp').addEventListener('click', e => { if (e.target === e.currentTarget) closeDrp(); });
+
+/* =====================================================================
+   THEME
+===================================================================== */
+let dark = true;
+document.getElementById('themeBtn').addEventListener('click', () => {
+  dark = !dark;
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  document.getElementById('themeBtn').innerHTML = dark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+  toast(dark ? '🌙 Dark mode on' : '☀️ Light mode on');
+});
+
+/* =====================================================================
+   CATEGORY FILTER
+===================================================================== */
+document.querySelectorAll('.cpill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.cpill').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    curCat = btn.dataset.cat;
+    renderVenues();
+    document.getElementById('venues').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+});
+
+/* =====================================================================
+   SEARCH
+===================================================================== */
+document.getElementById('sinput').addEventListener('input', e => {
+  curSearch = e.target.value.trim().toLowerCase();
+  renderVenues();
+});
+document.getElementById('sinput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    curSearch = e.target.value.trim().toLowerCase();
+    renderVenues();
+    if (curSearch) document.getElementById('venues').scrollIntoView({ behavior:'smooth' });
+  }
+});
+document.getElementById('sgo').addEventListener('click', () => {
+  curSearch = document.getElementById('sinput').value.trim().toLowerCase();
+  renderVenues();
+  if (curSearch) document.getElementById('venues').scrollIntoView({ behavior:'smooth' });
+});
+
+/* =====================================================================
+   SORT
+===================================================================== */
+document.getElementById('sortSel').addEventListener('change', e => {
+  curSort = e.target.value;
+  renderVenues();
+});
+
+/* =====================================================================
+   RESET
+===================================================================== */
+function resetAll() {
+  curCat = 'all'; curCity = 'all'; curSearch = ''; curSort = 'default';
+  document.getElementById('sinput').value = '';
+  document.getElementById('sortSel').value = 'default';
+  document.querySelectorAll('.cpill').forEach(b => b.classList.remove('on'));
+  document.querySelector('.cpill[data-cat="all"]').classList.add('on');
+  document.querySelectorAll('.ctc').forEach(c => c.classList.remove('on'));
+  renderVenues();
+}
+
+/* =====================================================================
+   FILTER LOGIC
+===================================================================== */
+function getFiltered() {
+  let arr = [...venues];
+  if (curCat !== 'all')    arr = arr.filter(v => v.cat === curCat);
+  if (curCity !== 'all')   arr = arr.filter(v => v.city === curCity);
+  if (curSearch)           arr = arr.filter(v =>
+    v.name.toLowerCase().includes(curSearch) ||
+    v.desc.toLowerCase().includes(curSearch) ||
+    v.city.toLowerCase().includes(curSearch) ||
+    v.catLabel.toLowerCase().includes(curSearch) ||
+    v.loc.toLowerCase().includes(curSearch)
+  );
+  if (curSort === 'rating')  arr.sort((a,b) => b.rating - a.rating);
+  if (curSort === 'reviews') arr.sort((a,b) => b.reviews - a.reviews);
+  return arr;
+}
+
+/* =====================================================================
+   RENDER VENUES
+===================================================================== */
+function renderVenues() {
+  const grid  = document.getElementById('vgrid');
+  const empty = document.getElementById('emptyState');
+  const arr   = getFiltered();
+
+  /* remove old cards */
+  Array.from(grid.children).forEach(c => { if (c !== empty) c.remove(); });
+
+  if (arr.length === 0) { empty.classList.add('vis'); return; }
+  empty.classList.remove('vis');
+
+  arr.forEach((v, i) => {
+    const card = makeCard(v, i);
+    grid.insertBefore(card, empty);
+  });
+
+  /* observe new cards */
+  document.querySelectorAll('.vc').forEach(c => { if (roObserver) roObserver.observe(c); });
+}
+
+function badgeCls(b) { return b === 't' ? 'bt' : b === 'h' ? 'bh' : 'be'; }
+function badgeIcon(b){ return b === 't' ? '🔥' : b === 'h' ? '💎' : '⭐'; }
+
+function makeCard(v, i) {
+  const saved = bookmarks.includes(v.id);
+  const d = document.createElement('div');
+  d.className = 'vc';
+  d.style.transitionDelay = `${i * 0.055}s`;
+  d.innerHTML = `
+    <div class="vci">
+      <img src="${v.img}" alt="${v.name}" loading="lazy"/>
+      <div class="viov"></div>
+      <div class="vbgs"><span class="bdg ${badgeCls(v.badge)}">${badgeIcon(v.badge)} ${v.badgeLbl}</span></div>
+      <button class="vbm ${saved?'on':''}" onclick="event.stopPropagation();toggleBM(${v.id})" id="bm${v.id}">
+        <i class="fa${saved?'s':'r'} fa-bookmark"></i>
+      </button>
+      <div class="vrat"><i class="fas fa-star"></i> ${v.rating}</div>
+    </div>
+    <div class="vbd">
+      <div class="vmt">
+        <span class="vcat">${v.catLabel}</span>
+        <span class="vrvs">${v.reviews.toLocaleString()} reviews</span>
+      </div>
+      <div class="vnm">${v.name}</div>
+      <div class="vdsc">${v.desc}</div>
+      <div class="vloc"><i class="fas fa-location-dot"></i> ${v.loc}</div>
+      <div class="vacts">
+        <button class="vab vm" onclick="event.stopPropagation();window.open('${v.maps}','_blank')"><i class="fas fa-map-location-dot"></i> Maps</button>
+        <button class="vab vp" onclick="event.stopPropagation();window.open('tel:${v.phone}')"><i class="fas fa-phone"></i> Call</button>
+        <button class="vab vs" onclick="event.stopPropagation();shareV(${v.id})"><i class="fas fa-share-nodes"></i></button>
+      </div>
+    </div>`;
+  d.addEventListener('click', () => openModal(v));
+  return d;
+}
+
+/* =====================================================================
+   MODAL
+===================================================================== */
+function openModal(v) {
+  addRecent(v);
+  const saved = bookmarks.includes(v.id);
+  document.getElementById('mod').innerHTML = `
+    <div class="mim">
+      <img src="${v.img}" alt="${v.name}"/>
+      <div class="miov"></div>
+      <button class="mcl" onclick="closeModal()"><i class="fas fa-xmark"></i></button>
+      <div class="mrt">
+        <div class="mrts">${v.rating}</div>
+        <div class="mrtd">
+          <div class="mstars">★★★★★</div>
+          <div class="mrvc">${v.reviews.toLocaleString()} reviews</div>
+        </div>
+      </div>
+    </div>
+    <div class="mbd">
+      <div class="mcat">${v.catLabel}</div>
+      <div class="mnm">${v.name}</div>
+      <div class="mloc"><i class="fas fa-location-dot"></i> ${v.loc}</div>
+      <p class="mdsc">${v.desc}</p>
+      <div class="mdg">
+        <div class="mdt"><div class="mdl"><i class="fas fa-clock"></i> Hours</div><div class="mdv">${v.hours}</div></div>
+        <div class="mdt"><div class="mdl"><i class="fas fa-phone"></i> Phone</div><div class="mdv">${v.phone}</div></div>
+        <div class="mdt"><div class="mdl"><i class="fas fa-city"></i> City</div><div class="mdv">${v.city}</div></div>
+        <div class="mdt"><div class="mdl"><i class="fas fa-tags"></i> Tags</div><div class="mdv">${v.tags.join(' · ')}</div></div>
+      </div>
+      <div class="mtgs">
+        ${v.tags.map(t=>`<span class="mtg">#${t.replace(/\s/g,'')}</span>`).join('')}
+        <span class="mtg">#${v.city}</span>
+        <span class="mtg">#${v.catLabel.replace(/\s/g,'')}</span>
+      </div>
+      <div class="macts">
+        <a href="${v.maps}" target="_blank" class="bpri" style="justify-content:center;flex:1;min-width:110px;padding:12px 16px"><i class="fas fa-map-location-dot"></i> View on Maps</a>
+        <a href="tel:${v.phone}" class="bsec" style="justify-content:center;flex:1;min-width:110px;padding:12px 16px"><i class="fas fa-phone"></i> Call Now</a>
+        <button class="bsec" id="mbm${v.id}" onclick="toggleBM(${v.id})" style="justify-content:center;flex:1;min-width:110px;padding:12px 16px">
+          <i class="fa${saved?'s':'r'} fa-bookmark"></i> ${saved?'Saved':'Save'}
+        </button>
+        <button class="bsec" onclick="shareV(${v.id})" style="justify-content:center;flex:1;min-width:110px;padding:12px 16px"><i class="fas fa-share-nodes"></i> Share</button>
+      </div>
+    </div>`;
+  const ov = document.getElementById('mov');
+  ov.style.display = 'flex';
+  requestAnimationFrame(() => ov.classList.add('op'));
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  const ov = document.getElementById('mov');
+  ov.classList.remove('op');
+  setTimeout(() => { ov.style.display = 'none'; document.body.style.overflow = ''; }, 360);
+}
+
+function handleMov(e) { if (e.target === e.currentTarget) closeModal(); }
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* =====================================================================
+   BOOKMARKS
+===================================================================== */
+function toggleBM(id) {
+  const idx = bookmarks.indexOf(id);
+  if (idx === -1) { bookmarks.push(id); toast('🔖 Saved to your collection!'); }
+  else            { bookmarks.splice(idx, 1); toast('🗑️ Removed from saved'); }
+  localStorage.setItem('t10x_bm', JSON.stringify(bookmarks));
+
+  const saved = bookmarks.includes(id);
+  const cb = document.getElementById('bm' + id);
+  if (cb) { cb.className = 'vbm' + (saved?' on':''); cb.innerHTML = `<i class="fa${saved?'s':'r'} fa-bookmark"></i>`; }
+  const mb = document.getElementById('mbm' + id);
+  if (mb) { mb.innerHTML = `<i class="fa${saved?'s':'r'} fa-bookmark"></i> ${saved?'Saved':'Save'}`; }
+}
+
+function showSaved() {
+  const list = venues.filter(v => bookmarks.includes(v.id));
+  if (!list.length) { toast('📭 No saved places yet. Tap 🔖 on any card!'); return; }
+  toast(`🔖 You have ${list.length} saved place${list.length>1?'s':''}`);
+  document.getElementById('venues').scrollIntoView({ behavior:'smooth' });
+}
+
+/* =====================================================================
+   RECENTLY VIEWED
+===================================================================== */
+function addRecent(v) {
+  recentIds = recentIds.filter(id => id !== v.id);
+  recentIds.unshift(v.id);
+  recentIds = recentIds.slice(0, 6);
+  localStorage.setItem('t10x_rv', JSON.stringify(recentIds));
+  renderRecent();
+}
+
+function renderRecent() {
+  const sec  = document.getElementById('rvSec');
+  const grid = document.getElementById('rvGrid');
+  const list = venues.filter(v => recentIds.includes(v.id))
+                     .sort((a,b) => recentIds.indexOf(a.id) - recentIds.indexOf(b.id));
+  if (!list.length) { sec.style.display = 'none'; return; }
+  sec.style.display = 'block';
+  grid.innerHTML = list.map(v => `
+    <div class="rvc" onclick="openModal(venues.find(x=>x.id===${v.id}))">
+      <div class="rvci"><img src="${v.img}" alt="${v.name}" loading="lazy"/></div>
+      <div class="rvbd">
+        <div class="rvnm">${v.name}</div>
+        <div class="rvct"><i class="fas fa-location-dot" style="color:var(--ac);font-size:10px;margin-right:3px"></i>${v.city}</div>
+      </div>
+    </div>`).join('');
+}
+
+function clearRecent() {
+  recentIds = [];
+  localStorage.removeItem('t10x_rv');
+  document.getElementById('rvSec').style.display = 'none';
+  toast('🧹 History cleared');
+}
+
+/* =====================================================================
+   TRENDING SLIDER
+===================================================================== */
+function renderTrending() {
+  const slider = document.getElementById('trSlider');
+  const arr = [...venues].filter(v => v.badge === 't' || v.badge === 'e')
+                         .sort((a,b) => b.reviews - a.reviews).slice(0,8);
+  slider.innerHTML = arr.map((v, i) => `
+    <div class="trc" onclick="openModal(venues.find(x=>x.id===${v.id}))">
+      <div class="tri">
+        <img src="${v.img}" alt="${v.name}" loading="lazy"/>
+        <div class="triov"></div>
+        <div class="trnum">${String(i+1).padStart(2,'0')}</div>
+      </div>
+      <div class="trb">
+        <div class="trtag">🔥 Trending</div>
+        <div class="trnm">${v.name}</div>
+        <div class="trct">${v.city}</div>
+        <div class="trvis">
+          <div class="avs"><span class="av">A</span><span class="av">B</span><span class="av">C</span></div>
+          <span>${Math.floor(v.reviews/100*1.4).toLocaleString()}+ visiting</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+document.getElementById('slNext').addEventListener('click', () => {
+  document.getElementById('trSlider').scrollBy({ left:270, behavior:'smooth' });
+});
+document.getElementById('slPrev').addEventListener('click', () => {
+  document.getElementById('trSlider').scrollBy({ left:-270, behavior:'smooth' });
+});
+
+/* =====================================================================
+   INFLUENCERS
+===================================================================== */
+function renderInfluencers() {
+  document.getElementById('inflGrid').innerHTML = influencers.map(inf => `
+    <div class="ifc">
+      <div class="iavw">
+        <img class="iav" src="${inf.avatar}" alt="${inf.name}"/>
+        <div class="ichk"><i class="fas fa-check"></i></div>
+      </div>
+      <div class="inm">${inf.name}</div>
+      <div class="ihn">${inf.handle} · ${inf.followers}</div>
+      <div class="iqu">"${inf.quote}"</div>
+      <div class="ifv">Favourite: <span>${inf.fav}</span></div>
+      <div class="isoc">
+        ${inf.platforms.map(p=>`<a href="#" class="sb2"><i class="fab fa-${p}"></i></a>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+/* =====================================================================
+   CITIES
+===================================================================== */
+function renderCities() {
+  document.getElementById('ctGrid').innerHTML = cities.map(c => `
+    <div class="ctc ${curCity===c.filter?'on':''}" data-city="${c.filter}" onclick="filterCity('${c.filter}',this)">
+      <img src="${c.img}" alt="${c.name}" loading="lazy"/>
+      <div class="ctov">
+        <div class="ctnm">${c.name}</div>
+        <div class="ctcnt">${c.count > 0 ? c.count+' experiences' : 'Coming Soon'}</div>
+      </div>
+    </div>`).join('');
+}
+
+function filterCity(city, el) {
+  if (curCity === city) { curCity = 'all'; el.classList.remove('on'); }
+  else {
+    curCity = city;
+    document.querySelectorAll('.ctc').forEach(c => c.classList.remove('on'));
+    el.classList.add('on');
+  }
+  renderVenues();
+  document.getElementById('venues').scrollIntoView({ behavior:'smooth' });
+}
+
+/* =====================================================================
+   COUNTER ANIMATION
+===================================================================== */
+function animateCounters() {
+  if (statsAnimated) return;
+  statsAnimated = true;
+  document.querySelectorAll('.stv[data-target]').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    const dur = 1800;
+    const step = target / (dur / 16);
+    let cur = 0;
+    const t = setInterval(() => {
+      cur += step;
+      if (cur >= target) { cur = target; clearInterval(t); }
+      el.textContent = Math.floor(cur).toLocaleString() + (target > 999 ? '+' : '');
+    }, 16);
+  });
+}
+
+/* =====================================================================
+   SCROLL REVEAL
+===================================================================== */
+function initReveal() {
+  /* Card observer */
+  roObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); roObserver.unobserve(e.target); } });
+  }, { threshold:0.08, rootMargin:'0px 0px -30px 0px' });
+
+  /* Section reveal */
+  const rvObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+  }, { threshold:0.08 });
+  document.querySelectorAll('.rv,.rvs').forEach(el => rvObs.observe(el));
+
+  /* Stats counter */
+  const stObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) animateCounters(); });
+  }, { threshold:0.3 });
+  const sg = document.getElementById('statsGrid');
+  if (sg) stObs.observe(sg);
+
+  /* Observe any existing cards */
+  document.querySelectorAll('.vc').forEach(c => roObserver.observe(c));
+}
+
+/* =====================================================================
+   SHARE
+===================================================================== */
+function shareV(id) {
+  const v = venues.find(x => x.id === id);
+  if (!v) return;
+  const text = `Check out ${v.name} in ${v.city} on Top10X! Rated ${v.rating}⭐`;
+  if (navigator.share) {
+    navigator.share({ title:v.name, text, url:window.location.href }).catch(()=>{});
+  } else {
+    navigator.clipboard.writeText(text + ' — ' + window.location.href)
+      .then(() => toast('📋 Link copied to clipboard!'))
+      .catch(() => toast('📋 Share: ' + v.name));
+  }
+}
+
+/* =====================================================================
+   NEWSLETTER
+===================================================================== */
+function subscribe() {
+  const em = document.getElementById('nlEmail').value.trim();
+  if (!em || !em.includes('@')) { toast('⚠️ Please enter a valid email'); return; }
+  document.getElementById('nlEmail').value = '';
+  toast('🎉 You\'re on the list! Welcome to Top10X');
+}
+
+/* =====================================================================
+   TOAST
+===================================================================== */
+function toast(msg, dur = 3200) {
+  const wrap = document.getElementById('twrap');
+  const t = document.createElement('div');
+  t.className = 'tst';
+  const parts = msg.match(/^(\S+)\s(.+)$/);
+  t.innerHTML = parts
+    ? `<span class="tico">${parts[1]}</span><span>${parts[2]}</span>`
+    : `<span>${msg}</span>`;
+  wrap.appendChild(t);
+  setTimeout(() => {
+    t.classList.add('out');
+    setTimeout(() => t.remove(), 320);
+  }, dur);
+}
+
+/* =====================================================================
+   BOTTOM NAV HELPER
+===================================================================== */
+function gotoSec(id, el) {
+  document.getElementById(id)?.scrollIntoView({ behavior:'smooth' });
+  if (el) {
+    document.querySelectorAll('.bnb').forEach(b => b.classList.remove('on'));
+    el.classList.add('on');
+  }
+}
+
+/* =====================================================================
+   INIT
+===================================================================== */
+renderInfluencers();
+renderTrending();
+renderCities();
+renderRecent();
+</script>
+</body>
+</html>
